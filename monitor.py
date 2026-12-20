@@ -16,35 +16,42 @@ STATE_FILE = ROOT / "state.json"
 STEAM_DETAILS_URL = "https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/"
 
 def steam_details(ids):
-   def steam_details(ids):
-    params = [("itemcount", str(len(ids)))]
+    all_details = []
 
-    for index, item_id in enumerate(ids):
-        params.append((f"publishedfileids[{index}]", str(item_id)))
+    for item_id in ids:
+        params = [
+            ("itemcount", "1"),
+            ("publishedfileids[0]", str(item_id)),
+        ]
 
-    body = urlencode(params).encode("utf-8")
+        body = urlencode(params).encode("utf-8")
 
-    req = Request(
-        STEAM_DETAILS_URL,
-        data=body,
-        headers={
-            "Content-Type": "application/x-www-form-urlencoded",
-            "User-Agent": "Arma3WorkshopMonitor/1.0"
-        }
-    )
+        req = Request(
+            STEAM_DETAILS_URL,
+            data=body,
+            headers={
+                "Content-Type": "application/x-www-form-urlencoded",
+                "User-Agent": "Arma3WorkshopMonitor/1.0"
+            }
+        )
 
-    try:
         with urlopen(req, timeout=30) as response:
             payload = json.loads(response.read().decode("utf-8"))
 
-        return payload.get("response", {}).get(
-            "publishedfiledetails", []
-        )
+        result = payload.get("response", {})
+        details = result.get("publishedfiledetails")
 
-    except Exception as error:
-        print(f"Error consultando Steam Workshop: {error}")
-        raise
+        if not isinstance(details, list) or not details:
+            raise RuntimeError(
+                f"Steam no devolvió detalles para ID {item_id}. "
+                f"Respuesta: {json.dumps(payload)}"
+            )
 
+        all_details.extend(details)
+
+        time.sleep(0.2)
+
+    return all_details
 def send_email(changes):
     user = os.environ["SMTP_USER"]
     password = os.environ["SMTP_APP_PASSWORD"]
