@@ -24,8 +24,8 @@ Monitor externo de Steam Workshop para una lista de mods de Arma 3. Se ejecuta e
 Para `SMTP_APP_PASSWORD`, tu cuenta Google debe tener activada la verificación en dos pasos y permitir crear una contraseña de aplicación. Crea una contraseña de aplicación para este monitor y guárdala únicamente como secreto de GitHub. No la escribas en los archivos del repositorio.
 
 ## Mantener la lista
-Subir el archivo exportado del launcher de arma 3 nombrado como exportados.html
-Borrar state.json
+1. Subir el archivo exportado del launcher de arma 3 nombrado como exportados.html
+2. Borrar state.json
 
 ## Limitaciones
 - Github actions no asegura que se ejecute el programa seguido como esta configurado, pero es aceptable y no pienso cargarlo a un server, el registro muestra de 1 a 6 horas.
