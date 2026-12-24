@@ -3,8 +3,8 @@
 Monitor externo de Steam Workshop para una lista de mods de Arma 3. Se ejecuta en GitHub Actions y envía un correo cuando cambia `time_updated` de un elemento.
 
 ## Incluye
-- 35 mods cargados en `mods.json`.
-- Comprobación programada dos veces por hora (aprox. cada 30 minutos; GitHub puede retrasar los horarios).
+- Mods cargados en `mods.json`.
+- Comprobación programada dos veces por hora (aprox. cada 30 minutos; GitHub puede retrasar los horarios, o directamente anular ejecucuciones).
 - Estado persistente en `state.json`, guardado por GitHub Actions.
 - Aviso por email usando Gmail SMTP.
 - Ejecución manual desde la pestaña Actions.
