@@ -25,6 +25,7 @@ Para `SMTP_APP_PASSWORD`, tu cuenta Google debe tener activada la verificación 
 
 ## Mantener la lista
 Subir el archivo exportado del launcher de arma 3 nombrado como exportados.html
+Borrar state.json
 
 ## Limitaciones
 - Github actions no asegura que se ejecute el programa seguido como esta configurado, pero es aceptable y no pienso cargarlo a un server, el registro muestra de 1 a 6 horas.
