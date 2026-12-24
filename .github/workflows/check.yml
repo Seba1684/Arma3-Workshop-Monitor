@@ -1,8 +1,7 @@
-name: Arma 3 Workshop Monitor
+name: Arma 3 Workshop Monitor Zeller
 
 on:
   schedule:
-    # GitHub schedule is UTC. Runs twice an hour; actual start can be delayed by GitHub.
     - cron: "17,47 * * * *"
   workflow_dispatch:
 
