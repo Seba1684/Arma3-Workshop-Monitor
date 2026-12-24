@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.parse import urlencode, urlparse, parse_qs
 from urllib.request import Request, urlopen
 
-# CONFIG
+# CONFIG API OFICIAL DE STEAM
 
 ROOT = Path(__file__).resolve().parent
 
